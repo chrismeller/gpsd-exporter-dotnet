@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0](https://github.com/chrismeller/gpsd-exporter-dotnet/compare/v2.0.0...v2.1.0) (2026-12-03)
+
+
+### Features
+
+* send traces over OTLP and restore ASP.NET Core metrics ([#57](https://github.com/chrismeller/gpsd-exporter-dotnet/issues/57)) ([821f0df](https://github.com/chrismeller/gpsd-exporter-dotnet/commit/821f0df60f1d04db76fa098a54bd0f9723dd4caf))
+
+
+### Bug Fixes
+
+* **deps:** update mcr.microsoft.com/dotnet/runtime-deps:10.0-noble-chiseled docker digest to 94c2820 ([#60](https://github.com/chrismeller/gpsd-exporter-dotnet/issues/60)) ([f063ba3](https://github.com/chrismeller/gpsd-exporter-dotnet/commit/f063ba3782920ae47519aa5377b50e94aa2d1c24))
+
 ## [2.0.0](https://github.com/chrismeller/gpsd-exporter-dotnet/compare/v1.0.0...v2.0.0) (2026-11-24)
 
 
