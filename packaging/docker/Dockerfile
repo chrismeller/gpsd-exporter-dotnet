@@ -5,7 +5,7 @@
 # The build context has the binaries at <TARGETPLATFORM>/gpsd-exporter, for example
 # linux/amd64/gpsd-exporter and linux/arm64/gpsd-exporter. There are no RUN steps, so buildx
 # assembles both architectures without emulation.
-FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble-chiseled@sha256:2a1a9082e490c69c4b0700970a78f1a1435eedaa3671fb2046b788046690485a
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble-chiseled@sha256:60f122b04983d628ade272415da828786a987d929162c9e73c7e7baf6a8c2871
 
 ARG TARGETPLATFORM
 ARG VERSION=0.0.0-dev
