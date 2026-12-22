@@ -26,3 +26,17 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           validateSingleCommit: true
+          # deps is the type Renovate uses for dependency updates.
+          types: |
+            feat
+            fix
+            perf
+            deps
+            revert
+            docs
+            style
+            chore
+            refactor
+            test
+            build
+            ci
