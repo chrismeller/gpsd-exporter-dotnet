@@ -374,7 +374,8 @@ has a `device` label.
 
 ## Building
 
-The SDK version is pinned in `global.json`.
+`global.json` pins the exact SDK version, because the SDK decides the version of some of the packages
+in the lock files.
 
 ```sh
 dotnet build
@@ -383,6 +384,11 @@ dotnet test
 
 `dotnet test` uses Microsoft Testing Platform (selected in `global.json`). Compiler, analyzer, trim and
 Native AOT warnings fail the build, as do known-vulnerable NuGet packages.
+
+Each project has a `packages.lock.json` with the version and content hash of every NuGet package it
+uses. After changing a package or the SDK version, run `dotnet restore` and commit the lock files that
+changed. CI restores in locked mode, so it fails if they are out of date. Renovate updates them in its
+own pull requests.
 
 The solution includes the Aspire AppHost (`src/GpsdExporter.AppHost`), which needs the
 [Aspire CLI](https://aspire.dev/get-started/install-cli/) on the `PATH` to build (`dotnet tool install
