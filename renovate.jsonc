@@ -1,0 +1,54 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  // Shared presets from https://github.com/chrismeller/renovate-config; its README says what each one does.
+  "extends": [
+    // best-practices, security alerts, a 3-day release age, majors held for Dependency Dashboard approval
+    "github>chrismeller/renovate-config",
+
+    // the .NET SDK pins and mcr.microsoft.com/dotnet images in one PR; Aspire, OpenTelemetry, xunit,
+    // NSubstitute and Verify groups; mise `dotnet:` tools on loose versioning
+    "github>chrismeller/renovate-config:dotnet",
+
+    // Dockerfile and Compose base images, and `# renovate:` comments in Dockerfiles and workflows
+    "github>chrismeller/renovate-config:docker",
+
+    // every Tailwind CLI pin in one PR
+    "github>chrismeller/renovate-config:tailwind",
+
+    // credentials for the chrismeller GitHub Packages NuGet feed (the GITHUB_PACKAGES_TOKEN organization
+    // credential in the Mend developer portal)
+    "github>chrismeller/renovate-config:github-packages",
+
+    // merge every non-major update once all of its checks pass; majors still wait for dashboard approval
+    "github>chrismeller/renovate-config:automerge-nonmajor",
+
+    // open update PRs only on Mondays (UTC); security fixes arrive at any time
+    "github>chrismeller/renovate-config:schedule-monday",
+
+    // every PR titled "deps: …"; release-please lists it under Dependency Updates. Keep last among the presets.
+    "github>chrismeller/renovate-config:release-deps"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Grafana image in the dashboard import test",
+      "managerFilePatterns": ["/^tests/GpsdExporter\\.Tests\\.Release/DashboardImportTests\\.cs$/"],
+      "matchStrings": ["GrafanaImage = \"(?<depName>grafana/grafana):(?<currentValue>[^\"@]+)\""],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "No digest pinning for the Grafana image in the dashboard test",
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["grafana/grafana"],
+      "pinDigests": false
+    },
+    {
+      "description": "The other test-only packages in one PR",
+      "matchDatasources": ["nuget"],
+      "matchPackageNames": ["Shouldly", "FsCheck", "/^Testcontainers(\\..+)?$/"],
+      "groupName": "test dependencies"
+    }
+  ]
+}
