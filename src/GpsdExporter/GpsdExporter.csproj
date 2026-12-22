@@ -4,6 +4,11 @@
     <RootNamespace>GpsdExporter</RootNamespace>
     <AssemblyName>gpsd-exporter</AssemblyName>
 
+    <!-- The released architectures. packages.lock.json covers exactly these, so without the
+         second property the SDK would add the architecture of whichever machine ran restore. -->
+    <RuntimeIdentifiers>linux-x64;linux-arm64</RuntimeIdentifiers>
+    <UseDefaultPublishRuntimeIdentifier>false</UseDefaultPublishRuntimeIdentifier>
+
     <!-- Native AOT. IsAotCompatible turns on the trim, AOT and single-file analyzers for
          every build, so problems show up long before publish. -->
     <PublishAot>true</PublishAot>

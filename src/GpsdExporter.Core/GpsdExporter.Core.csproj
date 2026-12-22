@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>GpsdExporter</RootNamespace>
+    <!-- Locked with the exporter, which is published for these. -->
+    <RuntimeIdentifiers>linux-x64;linux-arm64</RuntimeIdentifiers>
     <IsAotCompatible>true</IsAotCompatible>
     <!-- The types are public so the hosts can use them, but this is an application library,
          not a NuGet API: static factories such as FieldValues<T>.Empty read best where they are. -->
