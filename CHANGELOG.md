@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/chrismeller/gpsd-exporter-dotnet/compare/v2.1.0...v2.1.1) (2026-12-24)
+
+
+### Dependency Updates
+
+* update opentelemetry to 1.22.0 ([#80](https://github.com/chrismeller/gpsd-exporter-dotnet/issues/80)) ([95992ba](https://github.com/chrismeller/gpsd-exporter-dotnet/commit/95992ba7187648c11d7669fd281f96358e5d0ef6))
+
 ## [2.1.0](https://github.com/chrismeller/gpsd-exporter-dotnet/compare/v2.0.0...v2.1.0) (2026-12-18)
 
 
