@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.1.1](https://github.com/chrismeller/gpsd-exporter-dotnet/compare/v2.1.0...v2.1.1) (2026-12-28)
+
+
+### Dependency Updates
+
+* update amannn/action-semantic-pull-request action to v6.1.5 ([#85](https://github.com/chrismeller/gpsd-exporter-dotnet/issues/85)) ([0eba633](https://github.com/chrismeller/gpsd-exporter-dotnet/commit/0eba6331572341a9c6c6152f609752887a3601a6))
+* update dependency dotnet-sdk to v11.0.101 ([#86](https://github.com/chrismeller/gpsd-exporter-dotnet/issues/86)) ([98e3a1e](https://github.com/chrismeller/gpsd-exporter-dotnet/commit/98e3a1e81e22d46e162f4d793b0dd86ab6ab7eff))
+* update opentelemetry to 1.22.0 ([#80](https://github.com/chrismeller/gpsd-exporter-dotnet/issues/80)) ([95992ba](https://github.com/chrismeller/gpsd-exporter-dotnet/commit/95992ba7187648c11d7669fd281f96358e5d0ef6))
+
 ## [2.1.0](https://github.com/chrismeller/gpsd-exporter-dotnet/compare/v2.0.0...v2.1.0) (2026-12-18)
 
 
